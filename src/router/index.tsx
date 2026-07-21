@@ -1,14 +1,15 @@
 import { createBrowserRouter } from 'react-router-dom'
-import App from '@/App'
+import MainLayout from '@/App'
 import AuthRoute from '@/router/authroute'
 import Home from '@/pages/index/index'
 import User from '@/pages/index/user'
-import Login from '@/pages/login'
+import Login from '@/pages/login/index'
+import Register from '@/pages/login/register'
 
 const router = createBrowserRouter([
     {
         path: '/',
-        element: <App />,
+        element: <MainLayout />,
         children: [
             {
                 index: true,
@@ -42,7 +43,14 @@ const router = createBrowserRouter([
             auth: false,
         },
     },
-
+    {
+        path: 'register',
+        element: <Register />,
+        handle: {
+            title: '注册',
+            auth: false,
+        },
+    },
 ])
 
 export default router

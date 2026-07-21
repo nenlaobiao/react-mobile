@@ -13,6 +13,7 @@ export default function App() {
     { value: 'label_4', label: '我的', icon: <UserIcon />, path: "/user" },
   ];
   const [value, setValue] = useState('label_1');
+  const [useStartup, setUseStartup] = useState('true');
   const navigate = useNavigate()
   const change = (changeValue: string | number) => {
     setValue(changeValue as string);
@@ -27,6 +28,7 @@ export default function App() {
   const current = matches.at(-1) as UIMatch<unknown, RouteHandle> | undefined
   return (
     <>
+      
       <Navbar placeholder={true}>{current?.handle?.title}</Navbar>
       <Outlet />
       <TabBar value={value} onChange={change} theme="tag" >

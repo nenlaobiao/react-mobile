@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-
+import { persist } from 'zustand/middleware'
 interface UserInfoState {
     avatar: string, // 头像
     nickname: string, // 昵称
@@ -32,11 +32,16 @@ interface UserState {
     set: (fn: (state: UserState) => Partial<UserState>) => void
 }
 
-export const useUserStore = create<UserState>((set) => ({
-    userInfo: defaultUser,
-    isLogin: false,
-    setUserInfo: (userInfo) => set((state) => ({ ...state, userInfo })),
-    resetUserInfo: () => set((state) => ({ ...state, userInfo: defaultUser })),
-    setIsLogin: (isLogin) => set((state) => ({ ...state, isLogin })),
-    set: (fn) => set((state) => ({ ...state, ...fn(state) })),
-}))
+export const useUserStore = create<UserState>()(persist(
+    (set) => ({
+        userInfo: defaultUser,
+        isLogin: false,
+        setUserInfo: (userInfo) => set((state) => ({ ...state, userInfo })),
+        resetUserInfo: () => set((state) => ({ ...state, userInfo: defaultUser })),
+        setIsLogin: (isLogin) => set((state) => ({ ...state, isLogin })),
+        set: (fn) => set((state) => ({ ...state, ...fn(state) })),
+    }),
+    {
+        name: 'user-storage', // 存储的名称
+    }
+))

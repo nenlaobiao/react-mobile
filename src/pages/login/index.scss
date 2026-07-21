@@ -1,0 +1,57 @@
+// src/pages/login/index.scss
+.t-form .t-form__item {
+    padding: 16px 0;
+
+    &::after {
+        // border-bottom: 1px solid var(--td-component-stroke, var(--td-gray-color-3, #e7e7e7));
+        transform: scaleY(0.5);
+        left: 0 !important;
+    }
+}
+
+.t-form__label--top {
+    padding: 0;
+}
+
+
+.login {
+    position: relative;
+    min-height: 100vh;
+    background: #fff;
+    box-sizing: border-box;
+    
+    .title {
+        font-family: PingFangSC;
+        font-size: 24px;
+        font-weight: normal;
+        line-height: 34px;
+        letter-spacing: 0px;
+        color: #262424;
+    }
+
+    .submit-btn {
+        background: #40ae36;
+        color: #fff;
+    }
+
+    .submit-btn.t-button--disabled {
+        background: #8cce86;
+        color: #fff;
+    }
+
+    .register {
+        font-family: PingFangSC;
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 20px;
+        text-align: right;
+        letter-spacing: 0px;
+
+        color: #666262;
+    }
+
+    .third {
+        position: absolute;
+        bottom: 20px;
+    }
+}

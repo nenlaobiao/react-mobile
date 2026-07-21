@@ -1,0 +1,44 @@
+.startup {
+    height: 100vh;
+    background-image: url(@/assets/StartupBG.png);
+    background-size: 418px 453px;
+    background-repeat: no-repeat;
+    background-position: bottom -145px center;
+
+    .title {
+        font-family: PingFangSC;
+        font-size: 30px;
+        font-weight: normal;
+        line-height: 37px;
+        letter-spacing: 1.35px;
+        color: #333333;
+        text-align: left;
+    }
+
+    .description {
+        font-family: PingFangSC;
+        font-size: 15px;
+        font-weight: normal;
+        line-height: 26px;
+        text-align: justify;
+        /* 浏览器可能不支持 */
+        letter-spacing: 0px;
+
+        color: #999999;
+    }
+
+    .start-button {
+        width: 180px;
+        height: 45px;
+        border-radius: 22.5px;
+        background: #40AE36;
+        font-family: PingFangSC;
+        font-size: 15px;
+        font-weight: normal;
+        line-height: 22px;
+        text-align: center;
+        letter-spacing: 0px;
+        color: #FFFFFF;
+
+    }
+}

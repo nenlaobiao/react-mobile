@@ -1,11 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
-import './index.css'
+import Startup from '@/Startup'
 import router from '@/router'
+import './index.css'
+import 'virtual:uno.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Startup>
+      <RouterProvider router={router} />
+    </Startup>
   </StrictMode>
 )
