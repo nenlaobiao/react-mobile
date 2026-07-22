@@ -3,11 +3,13 @@ import { Navbar } from "tdesign-mobile-react"
 import { useState, useRef, useMemo } from 'react'
 import { ChevronRightIcon } from 'tdesign-icons-react';
 import { useNavigate } from 'react-router-dom'
+import { useSmsCode } from '@/hooks/smsCode'
 import clsx from 'clsx'
 import { Button, Form, Input, Radio, RadioGroup, Rate, Stepper, Textarea } from 'tdesign-mobile-react';
 import './index.scss'
 export default function Login() {
     const navigate = useNavigate()
+    const { text, canSend, sendSuccess } = useSmsCode()
     const formRef = useRef(null)
     const rules = useMemo(
         () => ({
@@ -44,8 +46,11 @@ export default function Login() {
                 </Form.FormItem>
                 <Form.FormItem name="password">
                     <Input borderless type="password" placeholder="请输入手机验证码" />
+                    <Button className="code-btn" shape="round" variant="text"  disabled={!canSend} onClick={sendSuccess} >
+                        {text}
+                    </Button>
                 </Form.FormItem>
-                <Button className={clsx('m-t-[25px] submit-btn')} disabled={false} type="submit" shape="round" block>
+                <Button className="m-t-[25px] submit-btn" disabled={false} type="submit" shape="round" block>
                     登录
                 </Button>
             </Form>

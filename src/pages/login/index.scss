@@ -28,16 +28,28 @@
         letter-spacing: 0px;
         color: #262424;
     }
-
+    .code-btn{
+        font-family: PingFangSC;
+        font-size: 12px;
+        font-weight: normal;
+        height: 24px;
+        text-align: right;
+        letter-spacing: 0px;
+        color: #E9B921;
+        &.t-button--disabled{
+            background: #fff;
+            color: #CCC8C8;
+        }
+    }
     .submit-btn {
         background: #40ae36;
         color: #fff;
+        &.t-button--disabled {
+            background: #8cce86;
+            color: #fff;
+        }
     }
 
-    .submit-btn.t-button--disabled {
-        background: #8cce86;
-        color: #fff;
-    }
 
     .register {
         font-family: PingFangSC;
