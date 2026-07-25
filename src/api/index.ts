@@ -1,5 +1,7 @@
 import * as test from './test'
+import * as user from './user'
 
-export { 
-    test
+export default{ 
+    test,
+    user
 }

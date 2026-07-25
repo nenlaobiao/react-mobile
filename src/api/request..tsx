@@ -1,11 +1,12 @@
 import axios, { type AxiosError, type AxiosInstance, type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import { Toast } from 'tdesign-mobile-react';
 import { LoadIcon } from 'tdesign-icons-react';
+import { BaseUrl ,ApiPath} from "@/config"
 // ========== 类型定义 ==========
 
 /** 后端统一返回格式 */
 export interface ApiResponse<T = unknown> {
-    code: number
+    error: number
     msg: string
     data: T
 }
@@ -48,7 +49,7 @@ const defaultCustom = {
 }
 
 const service: AxiosInstance = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL || import.meta.env.SHOPRO_DEV_BASE_URL || '/api',
+    baseURL: BaseUrl,
     timeout: 8000,
     headers: {
         'Content-Type': 'application/json;charset=utf-8'
@@ -96,7 +97,7 @@ service.interceptors.response.use(
 
         const res = response.data
 
-        if (res.code === 0) {
+        if (res.error === 0) {
             if (res.msg && config.custom?.showSuccess) {
                 console.log('成功:', config.custom.successMsg || res.msg)
             }
@@ -148,7 +149,7 @@ service.interceptors.response.use(
 
 // ========== URL 处理 ==========
 function handleUrl(url: string): string {
-    const apiPath = import.meta.env.SHOPRO_API_PATH || ''
+    const apiPath = ApiPath
     if (url[0] !== '/') {
         return apiPath + url
     }

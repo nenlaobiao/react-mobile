@@ -17,7 +17,7 @@
 .login {
     position: relative;
     min-height: 100vh;
-    background: #fff;
+    background: var(--td-bg-color-container);
     box-sizing: border-box;
     
     .title {
@@ -26,28 +26,15 @@
         font-weight: normal;
         line-height: 34px;
         letter-spacing: 0px;
-        color: #262424;
+        color: var(--td-text-color-primary);
     }
     .code-btn{
         font-family: PingFangSC;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: normal;
         height: 24px;
         text-align: right;
         letter-spacing: 0px;
-        color: #E9B921;
-        &.t-button--disabled{
-            background: #fff;
-            color: #CCC8C8;
-        }
-    }
-    .submit-btn {
-        background: #40ae36;
-        color: #fff;
-        &.t-button--disabled {
-            background: #8cce86;
-            color: #fff;
-        }
     }
 
 
@@ -59,11 +46,34 @@
         text-align: right;
         letter-spacing: 0px;
 
-        color: #666262;
+        color: var(--td-text-color-secondary);
     }
 
     .third {
         position: absolute;
         bottom: 20px;
+    }
+}
+
+.otherLogin{
+    &-title{
+            
+        font-family: PingFangSC;
+        font-size: 13px;
+        font-weight: normal;
+        line-height: 18px;
+        text-align: center;
+        letter-spacing: 0px;
+        color: var(--td-text-color-placeholder);
+	
+    }
+    &-content{
+
+    }
+    &-item{
+        width: 50px;
+        height: 50px;
+        border-radius: 25px;
+        font-size: 30px;
     }
 }
