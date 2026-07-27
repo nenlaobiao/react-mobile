@@ -1,7 +1,9 @@
 import axios, { type AxiosError, type AxiosInstance, type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
 import { Toast } from 'tdesign-mobile-react';
 import { LoadIcon } from 'tdesign-icons-react';
-import { BaseUrl ,ApiPath} from "@/config"
+import { BaseUrl ,ApiPath,TokenName} from "@/config"
+import { useUserStore } from "@/store/user"
+
 // ========== 类型定义 ==========
 
 /** 后端统一返回格式 */
@@ -11,14 +13,11 @@ export interface ApiResponse<T = unknown> {
     data: T
 }
 
-/** Loading 计数 */
 let loadingCount = 0
 
 function closeLoading() {
     if (loadingCount > 0) loadingCount--
     if (loadingCount === 0) {
-        // TODO: 替换为你使用的 UI 库 loading 关闭
-        // 例如 TDesign: Toast.hideLoading()
         Toast.clear();
     }
 }
@@ -26,14 +25,12 @@ function closeLoading() {
 function showLoading(msg: string) {
     loadingCount++
     if (loadingCount === 1) {
-        // TODO: 替换为你使用的 UI 库 loading 显示
         Toast({
             message: msg,
             direction: 'column',
             duration: 10000,
-            preventScrollThrough: true,
             showOverlay: true,
-            icon: <LoadIcon fillColor='transparent' strokeColor='currentColor' strokeWidth={2} />
+            icon: <LoadIcon fillColor='transparent' strokeColor='currentColor' strokeWidth={2} />,
         });
     }
 }
@@ -63,7 +60,7 @@ service.interceptors.request.use(
 
         // 需授权但未登录
         if (config.custom.auth) {
-            const token = localStorage.getItem('token')
+            const token = localStorage.getItem(TokenName)
             if (!token) {
                 console.error('请先登录')
                 return Promise.reject(new Error('请先登录'))
@@ -76,7 +73,7 @@ service.interceptors.request.use(
         }
 
         // 自动携带 token
-        const token = localStorage.getItem('token')
+        const token = localStorage.getItem(TokenName)
         if (token) {
             config.headers.set('Authorization', token);
         }
@@ -89,6 +86,10 @@ service.interceptors.request.use(
 // ========== 响应拦截器 ==========
 service.interceptors.response.use(
     (response: AxiosResponse<ApiResponse>) => {
+        const {setToken} = useUserStore.getState()
+        if(response.headers?.Authorization ?? response.headers?.authorization){
+            setToken(response.headers?.Authorization ?? response.headers?.authorization)
+        }
         const config = response.config;
 
         if (config.custom?.showLoading) {
@@ -161,40 +162,40 @@ export function get<T = unknown, P = unknown>(
     url: string,
     params?: P,
     config?: AxiosRequestConfig
-): Promise<T> {
+): Promise<ApiResponse<T>> {
     return service
         .get<ApiResponse<T>>(handleUrl(url), {
             params,
             ...config,
         })
-        .then(res => res.data.data)
+        .then(res => res.data)
 }
 export function post<T = unknown, D = unknown>(
     url: string,
     data?: D,
     config?: AxiosRequestConfig
-): Promise<T> {
+): Promise<ApiResponse<T>> {
     return service
         .post<ApiResponse<T>>(handleUrl(url), data, config)
-        .then(res => res.data.data)
+        .then(res => res.data)
 }
 export function put<T = unknown, D = unknown>(
     url: string,
     data?: D,
     config?: AxiosRequestConfig
-): Promise<T> {
+): Promise<ApiResponse<T>> {
     return service
         .put<ApiResponse<T>>(handleUrl(url), data, config)
-        .then(res => res.data.data)
+        .then(res => res.data)
 }
 
 export function del<T = unknown>(
     url: string,
     config?: AxiosRequestConfig
-): Promise<T> {
+): Promise<ApiResponse<T>> {
     return service
         .delete<ApiResponse<T>>(handleUrl(url), config)
-        .then(res => res.data.data)
+        .then(res => res.data)
 }
 
 export default service

@@ -19,14 +19,14 @@ export default function Login() {
     const navigate = useNavigate()
     const [phone, setPhone] = useState('')
     const [from, setFrom] = useState({
-        account:'',
-        password:''
+        account: '',
+        password: ''
     })
     const { text, smsTextColor, canSend, sendSuccess } = useSmsCode(10, phone)
     const formRef = useRef(null)
     const rules = useMemo(
         () => ({
-            account: [{ required: true, message: '请输入账号' }, { min: 6, message: '账号长度最少6个字符' }],
+            account: [{ required: true, message: '请输入手机号' }, { len: 11, message: '请输入正确的手机号' }],
             password: [{ required: true, message: '请输入密码' }, { min: 6, message: '密码长度最少6个字符' }],
         }),
         [],
@@ -35,8 +35,14 @@ export default function Login() {
         console.log('submit', JSON.stringify(values));
         console.log('from', from);
         if (values.validateResult === true) {
-            const res = await API.user.accountLogin(from)
-            
+            const { error } = await API.user.accountLogin(from)
+            if (error == 0) {
+                if (window.history.length > 1) {
+                    navigate(-1)
+                } else {
+                    navigate('/')
+                }
+            }
         }
 
     }
@@ -51,7 +57,6 @@ export default function Login() {
         }
     }
     function changeTheme(mode: 'light' | 'dark') {
-
         document.documentElement.setAttribute(
             'theme-mode',
             mode

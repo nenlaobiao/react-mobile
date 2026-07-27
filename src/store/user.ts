@@ -1,45 +1,113 @@
 import { create } from 'zustand'
+import { TokenName } from "@/config"
 import { persist } from 'zustand/middleware'
-interface UserInfoState {
-    avatar: string, // 头像
-    nickname: string, // 昵称
-    gender: number, // 性别
-    mobile: string, // 手机号
-    money: string, // 余额
-    commission: string, // 佣金
-    score: string, // 积分
-    verification: Record<string, unknown>
-}
-
-
+import API from "@/api"
+import { type UserInfoState, type UserNumData } from "@/types/user"
+import { isEmpty, cloneDeep, clone } from 'lodash-es';
 const defaultUser: UserInfoState = {
-    avatar: '', // 头像
-    nickname: '', // 昵称
-    gender: 0, // 性别
-    mobile: '', // 手机号
-    money: '--', // 余额
-    commission: '--', // 佣金
-    score: '--', // 积分
-    verification: {}, // 认证字段
+    status_text: "",
+    gender_text: "",
+    id: 0,
+    username: "",
+    nickname: "",
+    mobile: "",
+    avatar: "/static/img/default_avatar.png",
+    gender: 0,
+    money: "--",
+    commission: "--",
+    score: "--",
+    email: "",
+    status: "",
+    verification: {
+        username: false,
+        mobile: false,
+        password: false,
+        email: false
+    },
+    parent_user_id: null,
+    total_consume: "--",
+    parent_user: null,
+    third_oauth: []
 }
+const defaultNumData: UserNumData = {
+    coupons_num: '--',
+    order_num: {
+        aftersale: 0,
+        nocomment: 0,
+        noget: 0,
+        nosend: 0,
+        unpaid: 0,
+    },
+};
 
 interface UserState {
+    /** 用户信息 */
     userInfo: UserInfoState
+    /** 是否登录 */
     isLogin: boolean
-    setUserInfo: (userInfo: UserInfoState) => void
-    resetUserInfo: () => void
-    setIsLogin: (isLogin: boolean) => void
-    set: (fn: (state: UserState) => Partial<UserState>) => void
+    /** 上次更用户信息更新时间 */
+    lastUpdateTime: number
+    /**  */
+    numData: UserNumData,
+    /** 修改TOKEN */
+    setToken(token: string): void
+    /** 登陆后执行 */
+    loginAfter(): void
+    /** 更新用户信息 */
+    updateUserData(): void
+    /** 重置用户信息 */
+    resetUserData(): void
+    /** 获取用户信息 */
+    getUserInfo(): Promise<UserInfoState>
+    getNumData():Promise<void>
 }
 
 export const useUserStore = create<UserState>()(persist(
-    (set) => ({
-        userInfo: defaultUser,
+    (set, get) => ({
+        userInfo: cloneDeep(defaultUser),
         isLogin: false,
-        setUserInfo: (userInfo) => set((state) => ({ ...state, userInfo })),
-        resetUserInfo: () => set((state) => ({ ...state, userInfo: defaultUser })),
-        setIsLogin: (isLogin) => set((state) => ({ ...state, isLogin })),
-        set: (fn) => set((state) => ({ ...state, ...fn(state) })),
+        lastUpdateTime: 0,
+        numData: cloneDeep(defaultNumData),
+        setToken(token = '') {
+            if (token === '') {
+                set({ isLogin: false })
+                localStorage.removeItem(TokenName)
+            } else {
+                set({ isLogin: true })
+                localStorage.setItem(TokenName, token)
+                get().loginAfter()
+            }
+        },
+        loginAfter() {
+            get().updateUserData()
+        },
+        async updateUserData() {
+            if (!get().isLogin) {
+                get().resetUserData()
+                return
+            }
+            const nowTime = Date.now()
+            if (get().lastUpdateTime + 5000 > nowTime) return;
+            await get().getUserInfo()
+            get().getNumData()
+
+        },
+        async getUserInfo() {
+            let { error, data } = await API.user.profile()
+            if (error) {
+                set({ userInfo: data })
+            }
+            return data
+        },
+        resetUserData() {
+            set((state) => ({ ...state, userInfo: defaultUser }))
+        },
+        async getNumData() {
+            const { error, data } = await API.user.data();
+            if (error === 0) {
+                this.numData = data;
+            }
+        },
     }),
     {
         name: 'user-storage', // 存储的名称
