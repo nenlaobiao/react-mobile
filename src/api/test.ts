@@ -1,4 +1,4 @@
-import { get, post, put, del } from './request.'
+import { get, post, put, del } from './request'
 
 // ================= 类型 =================
 

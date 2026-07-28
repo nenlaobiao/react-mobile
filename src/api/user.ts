@@ -1,5 +1,5 @@
 import { extend } from 'lodash-es'
-import { get, post, put, del } from './request.'
+import { get, post, put, del } from './request'
 import { type UserInfoState,type UserNumData } from "@/types/user"
 
 
@@ -9,7 +9,9 @@ export interface LoginParams{
   account: string
   password: string
 }
-export interface SmsRegisterParams extends LoginParams{
+export interface SmsRegisterParams {
+  mobile: string
+  password: string
   code: string | number
 }
 

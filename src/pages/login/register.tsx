@@ -1,58 +1,37 @@
 // pages/login/register.tsx
-import { Navbar } from "tdesign-mobile-react"
+import { Navbar ,type FormInstanceFunctions } from "tdesign-mobile-react"
 import { useState, useRef, useMemo } from 'react'
 import { ChevronRightIcon, LogoQqFilledIcon, LogoWechatStrokeFilledIcon } from 'tdesign-icons-react';
 import { useNavigate } from 'react-router-dom'
 import { useSmsCode } from '@/hooks/smsCode'
+import { useRouter } from "@/hooks/useRouter"
 import API from "@/api"
+import {type SmsRegisterParams } from "@/api/user"
 import clsx from 'clsx'
 import { Button, Form, Input, Toast, RadioGroup, Rate, Stepper, Textarea } from 'tdesign-mobile-react';
 import './index.scss'
 
-
-interface LoginForm {
-    account: string
-    password: string
-}
-
-export default function Login() {
+export default function Register() {
+    const formRef = useRef<FormInstanceFunctions>(null)
+    const {back, redirectBack } = useRouter()
     const navigate = useNavigate()
-    const [phone, setPhone] = useState('')
-    const [from, setFrom] = useState({
-        account: '',
-        code: '',
-        password: ''
-    })
-    const { text, smsTextColor, canSend, sendSuccess } = useSmsCode(10, phone)
-    const formRef = useRef(null)
+    const mobile = Form.useWatch('mobile', formRef as any) ?? ''
+    const { text, smsTextColor, canSend, send } = useSmsCode('smsRegister', mobile)
     const rules = useMemo(
         () => ({
-            account: [{ required: true, message: '请输入手机号' }, { len: 11, message: '请输入正确的手机号' }],
+            mobile: [{ required: true, message: '请输入手机号' }, { len: 11, message: '请输入正确的手机号' }],
             password: [{ required: true, message: '请输入密码' }, { min: 6, message: '密码长度最少6个字符' }],
             code: [{ required: true, message: '请输入验证码' }, { len: 4, message: '验证码长度为4位' }],
         }),
         [],
     );
-    async function onSubmit(values: any) {
-        console.log('submit', JSON.stringify(values));
-        console.log('from', from);
-        if (values.validateResult === true) {
-            const { error } = await API.user.smsRegister(from)
+    async function onSubmit(e: any) {
+        const values = formRef.current?.getFieldsValue?.(true) as unknown as SmsRegisterParams
+        if (e.validateResult === true) {
+            const { error } = await API.user.smsRegister(values)
             if (error == 0) {
-                navigate('/login', {
-                    replace: true
-                })
+                redirectBack()
             }
-        }
-    }
-    function onValuesChange(changedValues: Partial<LoginForm>) {
-        console.log("onValuesChange", changedValues)
-        setFrom(prev => ({
-            ...prev,
-            ...changedValues
-        }))
-        if (changedValues.account) {
-            setPhone(changedValues.account)
         }
     }
     function changeTheme(mode: 'light' | 'dark') {
@@ -81,7 +60,7 @@ export default function Login() {
 
     return (
         <div className="login p-x-[28px] flex flex-col">
-            <Navbar placeholder={true} title="" leftArrow={true} onLeftClick={() => navigate(-1)}></Navbar>
+            <Navbar placeholder={true} title="" leftArrow={true} onLeftClick={() => back()}></Navbar>
             <div className="flex-1" style={{ width: '100%' }}>
                 <h1 className="title p-t-[60px] m-b-[30px]">注册</h1>
                 <Form
@@ -94,19 +73,26 @@ export default function Login() {
                     labelWidth={0}
                     rules={rules}
                     onSubmit={onSubmit}
-                    onValuesChange={onValuesChange}
                 >
-                    <Form.FormItem name="account" >
+                    <Form.FormItem name="mobile" >
                         <Input borderless placeholder="请输入手机号码" clearable clearTrigger={'focus'} />
                     </Form.FormItem>
                     <Form.FormItem name="code">
-                        <Input borderless placeholder="请输入手机验证码" />
-                        <Button className="code-btn" shape="round" theme="primary" variant="text" disabled={!canSend} onClick={sendSuccess} >
-                            <div style={{ color: smsTextColor }}>{text}</div>
-                        </Button>
+                        <Input borderless placeholder="请输入手机验证码" suffix={
+                            <Button
+                                className="code-btn"
+                                shape="round"
+                                theme="primary"
+                                variant="text"
+                                disabled={!canSend}
+                                onClick={send}
+                            >
+                                <div style={{ color: smsTextColor }}>{text}</div>
+                            </Button>
+                        } />
                     </Form.FormItem>
                     <Form.FormItem name="password">
-                        <Input borderless type="password" placeholder="请输入密码" clearable clearTrigger={'focus'} />
+                        <Input borderless type="password" placeholder="请输入密码" clearable autocomplete="new-password" clearTrigger={'focus'} />
                     </Form.FormItem>
                     <Button className="m-t-[25px] submit-btn" theme="primary" disabled={false} type="submit" shape="round" block>
                         注册

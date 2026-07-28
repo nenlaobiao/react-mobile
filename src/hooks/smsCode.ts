@@ -1,78 +1,80 @@
-import { useEffect, useState } from 'react'
-import { useSmsStore } from '@/store/sms'
+import { useEffect, useState, useMemo } from 'react'
+import { useSmsStore, type SmsEvent } from '@/store/sms'
+import { Toast } from "tdesign-mobile-react"
+import Api from '@/api'
 
 type SmsStatus = 'empty' | 'first' | 'repeat'
 
-export function useSmsCode(countdown: number = 60, phone: string) {
+/**
+ * @param event    短信类型，四种之一，用于隔离计时
+ * @param phone    手机号
+ * @param countdown 倒计时秒数，默认 60
+ */
+export function useSmsCode(event: SmsEvent, phone: string, countdown: number = 60) {
+    // 只订阅当前 event 的时间戳和“是否发过”，其它 event 变化不会触发本组件重渲染
+    const time = useSmsStore((state) => state.times[event])
+    const isSent = useSmsStore((state) => state.sent[event] ?? false)
+    const setSmsTime = useSmsStore((state) => state.setSmsTime)
 
-    const time = useSmsStore(state => state.time)
-    const setSmsInfo = useSmsStore(state => state.setSmsInfo)
-    const [isFirst, setIsFirst] = useState(true)
-    const [status, setStatus] = useState<SmsStatus>('empty')
+    const phoneValid = useMemo(
+        () => /^1\d{10}$/.test(phone),
+        [phone]
+    )
 
-    const phoneValid = /^1\d{10}$/.test(phone)
-
-    // 当前时间，用来驱动刷新
+    // 当前时间，用来每秒驱动刷新
     const [now, setNow] = useState(Date.now())
 
-
     useEffect(() => {
-        const timer = setInterval(() => {
-            setNow(Date.now())
-        }, 1000)
-        return () => {
-            clearInterval(timer)
-        }
+        if (!time) return
+        const timer = setInterval(() => setNow(Date.now()), 1000)
+        return () => clearInterval(timer)
     }, [])
 
-    // 剩余秒数
-    const remain = Math.max(
-        countdown - Math.ceil((now - time) / 1000),
-        0
-    )
-    // 是否可以发送
-    const canSend = remain === 0
+    // 剩余秒数：没发过(time 为 undefined)就是 0
+    const remain = time
+        ? Math.max(countdown - Math.ceil((now - time) / 1000), 0)
+        : 0
 
-    useEffect(() => {
-        if (phoneValid && canSend) {
-            setStatus(
-                isFirst
-                    ? 'first'
-                    : 'repeat'
-            )
-        } else {
-            setStatus('empty')
+    // 倒计时结束才能再次发送
+    const countdownFinished = remain === 0
+
+    // 是否允许点击发送：手机号合法 + 不在倒计时中
+    const canSend = phoneValid && countdownFinished
+
+    // 计算文案状态
+    const status: SmsStatus = canSend
+        ? (isSent ? 'repeat' : 'first')
+        : 'empty'
+
+    // 对外暴露的唯一触发函数：发请求 + 成功后自动计时
+    const send = async () => {
+        if (!canSend) return // 双保险，避免倒计时中/号码非法时误发
+        const { error } = await Api.app.sendSms({ event, mobile: phone })
+        if (error === 0) {
+            // 发送成功 → 记录该 event 的时间戳，倒计时自动开始
+            setSmsTime(event, Date.now())
+            Toast.success('发送成功')
         }
-
-    }, [phoneValid, canSend, isFirst])
-    // 发送成功后调用
-    const sendSuccess = () => {
-        setIsFirst(false)
-        setSmsInfo(() => ({
-            time: Date.now()
-        }))
     }
+
     const smsTextColor = (() => {
         switch (status) {
             case 'empty':
-                return 'var(--td-text-color-primary)'
+                return 'var(--td-text-color-placeholder)'
             case 'first':
                 return 'var(--td-warning-color-4)'
             case 'repeat':
                 return 'var(--td-brand-color-6)'
         }
     })()
-    // 对外暴露
+
     return {
         remain,
-        text:
-            remain > 0
-                ? `${remain}s后重新获取`
-                : isFirst ? '获取验证码' : '重新获取',
+        text: remain > 0
+            ? `${remain}s后重新获取`
+            : isSent ? '重新获取' : '获取验证码',
         canSend,
-        sendSuccess,
-        smsTextColor
-
+        send,          // ← 现在对外暴露这个，点一下自动发+计时
+        smsTextColor,
     }
-
 }
