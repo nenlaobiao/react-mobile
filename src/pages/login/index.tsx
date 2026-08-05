@@ -36,13 +36,6 @@ export default function Login() {
 
     }
 
-    function changeTheme(mode: 'light' | 'dark') {
-        document.documentElement.setAttribute(
-            'theme-mode',
-            mode
-        )
-
-    }
     const otherLogin = [
         {
             title: '微信登录',

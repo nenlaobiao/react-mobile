@@ -9,6 +9,7 @@
 
     .top-box {
         padding: 15px 6px 15px 15px;
+
         .user-info {
             .user-avatar {
                 width: 60px;
@@ -22,7 +23,7 @@
                     font-size: 16px;
                     font-weight: normal;
                     line-height: 22px;
-                    color:var(--td-text-color-anti);
+                    color: var(--td-text-color-anti);
                 }
 
                 .user-mobile {
@@ -31,69 +32,89 @@
                     opacity: 0.8;
                     font-weight: normal;
                     line-height: 17px;
-                    color:var(--td-text-color-anti);
+                    color: var(--td-text-color-anti);
                 }
             }
         }
-        .tools{
-            color:var(--td-text-color-anti);
+
+        .tools {
+            color: var(--td-text-color-anti);
             font-size: 22px;
             line-height: 22px;
         }
     }
-    .assets-box{
-        .assets-item{
-            .assets-value{
+
+    .assets-box {
+        .assets-item {
+            .assets-value {
                 font-family: PingFangSC;
                 font-size: 18px;
                 font-weight: normal;
                 line-height: 22px;
-                color:var(--td-text-color-anti);
+                color: var(--td-text-color-anti);
             }
-            .assets-label{
+
+            .assets-label {
                 font-family: PingFangSC;
                 font-size: 12px;
                 font-weight: normal;
                 line-height: 17px;
-                color:var(--td-text-color-anti);
+                color: var(--td-text-color-anti);
                 opacity: 0.8;
             }
         }
     }
-    .order-box{
+
+    .order-box,
+    .menu-box {
         background-color: var(--td-bg-color-container);
-        .title-box{
-            .title{
+        overflow: hidden;
+
+        .title-box {
+            .title {
                 font-family: PingFangSC;
                 font-size: 14px;
                 font-weight: normal;
                 line-height: 22px;
-                color:var(--td-text-color-primary);
+                color: var(--td-text-color-primary);
 
             }
-            .allorder{
+
+            .subtitle {
                 font-family: PingFangSC;
                 font-size: 12px;
                 font-weight: normal;
                 line-height: 17px;
-                color:var(--td-text-color-secondary);
+                color: var(--td-text-color-secondary);
             }
         }
-        .order-grid{
-            .order-grid-item{
-                .order-icon{
-                    height: 22px;
-                    width: 24px;
-                }
-                .label{
-                    font-family: PingFangSC;
-                    font-size: 12px;
-                    font-weight: normal;
-                    line-height: 17px;
-                    color:var(--td-text-color-secondary);
-                }
+
+        .t-grid-item__image {
+            background: transparent;
+
+            .t-image--round {
+                border-radius: 0;
             }
+        }
+
+        .t-grid-item__title {
+            --td-grid-item-text-small-font: 11px/16px PingFang SC, Microsoft YaHei, Arial;
+            color: var(--td-text-color-secondary);
+
         }
     }
-
+    .order-box {
+        .t-grid-item__image {
+            width: 24px;
+            min-width: 24px;
+            height: 35px;
+        }
+    }
+    .menu-box {
+        .t-grid-item__image {
+            width: 35px;
+            min-width: 35px;
+            height: 35px;
+        }
+    }
 }
