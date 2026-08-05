@@ -41,7 +41,7 @@ const router = createBrowserRouter([
                 path: 'user',
                 element: <User />,
                 handle: {
-                    title: '用户中心',
+                    noNavbar: true,
                     auth: false,
                 },
             },

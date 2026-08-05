@@ -5,7 +5,7 @@ import Startup from '@/Startup'
 import router from '@/router'
 import './index.scss'
 import 'virtual:uno.css'
-
+import './utils/rem';
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Startup>

@@ -26,7 +26,7 @@ export const smsRegister = (params:SmsRegisterParams)=>
 
 /** 获取用户信息 */
 export const profile = ()=>
-  get<UserInfoState>('/user/api/user/profile')
+  get<UserInfoState>('/user/api/user/profile',{},{custom:{showLoading:false}})
 /** 获取用户优惠券、等资产信息 */
 export const data = ()=>
-  get<UserNumData>('user/user/data')
+  get<UserNumData>('user/user/data',{},{custom:{showLoading:false}})

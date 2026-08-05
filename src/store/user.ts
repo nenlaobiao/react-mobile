@@ -94,7 +94,7 @@ export const useUserStore = create<UserState>()(persist(
         },
         async getUserInfo() {
             let { error, data } = await API.user.profile()
-            if (error) {
+            if (error === 0) {
                 set({ userInfo: data })
             }
             return data
@@ -105,7 +105,7 @@ export const useUserStore = create<UserState>()(persist(
         async getNumData() {
             const { error, data } = await API.user.data();
             if (error === 0) {
-                this.numData = data;
+                set({ numData: data })
             }
         },
     }),

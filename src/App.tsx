@@ -6,6 +6,7 @@ import type { UIMatch } from 'react-router-dom'
 interface RouteHandle {
   title?: string
   auth?: boolean
+  noNavbar?: boolean
 }
 export default function App() {
   const list = [
@@ -31,8 +32,7 @@ export default function App() {
   const current = matches.at(-1) as UIMatch<unknown, RouteHandle> | undefined
   return (
     <>
-
-      <Navbar placeholder={true}>{current?.handle?.title}</Navbar>
+      { !current?.handle?.noNavbar && <Navbar placeholder={true}>{current?.handle?.title}</Navbar>}
       <Outlet />
       <TabBar value={currentTab} onChange={change} split={false}>
         {list.map((item, i) => (

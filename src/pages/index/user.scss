@@ -1,0 +1,118 @@
+.user-page {
+    height: 100vh;
+    background-color: var(--td-bg-color-page);
+    background-image: url('/src/assets/images/index/user/userTopPage.png');
+    background-size: 100%;
+    background-repeat: no-repeat;
+    background-position: 0 -50px;
+    padding-top: env(safe-area-inset-top);
+
+    .top-box {
+        padding: 15px 6px 15px 15px;
+        .user-info {
+            .user-avatar {
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+            }
+
+            .user-info-right {
+                .user-nickname {
+                    font-family: PingFangSC;
+                    font-size: 16px;
+                    font-weight: normal;
+                    line-height: 22px;
+                    color:var(--td-text-color-anti);
+                }
+
+                .user-mobile {
+                    font-family: PingFangSC;
+                    font-size: 12px;
+                    opacity: 0.8;
+                    font-weight: normal;
+                    line-height: 17px;
+                    color:var(--td-text-color-anti);
+                }
+            }
+        }
+        .tools{
+            color:var(--td-text-color-anti);
+            font-size: 22px;
+            line-height: 22px;
+        }
+    }
+    .assets-box{
+        .assets-item{
+            .assets-value{
+                font-family: PingFangSC;
+                font-size: 18px;
+                font-weight: normal;
+                line-height: 22px;
+                color:var(--td-text-color-anti);
+            }
+            .assets-label{
+                font-family: PingFangSC;
+                font-size: 12px;
+                font-weight: normal;
+                line-height: 17px;
+                color:var(--td-text-color-anti);
+                opacity: 0.8;
+            }
+        }
+    }
+    .order-box{
+        background-color: var(--td-bg-color-container);
+        .title-box{
+            .title{
+                font-family: PingFangSC;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 22px;
+                color:var(--td-text-color-primary);
+
+            }
+            .allorder{
+                font-family: PingFangSC;
+                font-size: 12px;
+                font-weight: normal;
+                line-height: 17px;
+                color:var(--td-text-color-secondary);
+            }
+        }
+        .order-grid{
+            .order-grid-item{
+                .order-icon{
+                    height: 22px;
+                    width: 24px;
+                }
+                .label{
+                    font-family: PingFangSC;
+                    font-size: 12px;
+                    font-weight: normal;
+                    line-height: 17px;
+                    color:var(--td-text-color-secondary);
+                }
+                .num-box{
+                    position: relative;
+                    .num{
+                        position: absolute;
+                        top: -8px;
+                        left: 12px;
+                        transform: translateX(-50%);
+                        font-family: PingFangSC;
+                        font-size: 10px;
+                        min-width: 16px;
+                        height: 16px;
+                        line-height: 14px;
+                        border: 1px solid var(--td-bg-color-container);
+                        padding: 0 4.5px;
+                        border-radius: 10px;
+                        background-color: var(--td-error-color-5);
+                        color: var(--td-text-color-anti);
+                    }
+                }
+            }
+        }
+    }
+
+}
