@@ -54,6 +54,10 @@ export function useRouter() {
      * @param loginPath 登录页路径，默认 /login
      */
     function redirectToLogin(loginPath = '/login') {
+        // 已经在登录页，不重复跳转
+        if (location.pathname === loginPath) {
+            return
+        }
         // 当前完整路径（含 query 和 hash），登录后要跳回这里
         const from = location.pathname + location.search + location.hash
         navigate(loginPath, {

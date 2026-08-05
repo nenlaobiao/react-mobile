@@ -1,8 +1,9 @@
 import axios, { type AxiosError, type AxiosInstance, type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios'
-import { Toast } from 'tdesign-mobile-react';
-import { LoadIcon } from 'tdesign-icons-react';
-import { BaseUrl ,ApiPath,TokenName} from "@/config"
+import { Toast, Loading } from 'tdesign-mobile-react';
+import { BaseUrl, ApiPath, TokenName } from "@/config"
 import { useUserStore } from "@/store/user"
+import { forceLoginRedirect } from '@/router'
+
 
 // ========== 类型定义 ==========
 
@@ -30,7 +31,7 @@ function showLoading(msg: string) {
             direction: 'column',
             duration: 10000,
             showOverlay: true,
-            icon: <LoadIcon fillColor='transparent' strokeColor='currentColor' strokeWidth={2} />,
+            icon: <Loading theme="spinner" />,
         });
     }
 }
@@ -56,13 +57,15 @@ const service: AxiosInstance = axios.create({
 // ========== 请求拦截器 ==========
 service.interceptors.request.use(
     (config: InternalAxiosRequestConfig) => {
+        const { setToken } = useUserStore.getState()
         config.custom = { ...defaultCustom, ...config.custom }
 
         // 需授权但未登录
         if (config.custom.auth) {
             const token = localStorage.getItem(TokenName)
             if (!token) {
-                console.error('请先登录')
+                setToken('')
+                forceLoginRedirect()
                 return Promise.reject(new Error('请先登录'))
             }
         }
@@ -86,8 +89,9 @@ service.interceptors.request.use(
 // ========== 响应拦截器 ==========
 service.interceptors.response.use(
     (response: AxiosResponse<ApiResponse>) => {
-        const {setToken} = useUserStore.getState()
-        if(response.headers?.Authorization ?? response.headers?.authorization){
+        const { setToken } = useUserStore.getState()
+
+        if (response.headers?.Authorization ?? response.headers?.authorization) {
             setToken(response.headers?.Authorization ?? response.headers?.authorization)
         }
         const config = response.config;
@@ -112,6 +116,8 @@ service.interceptors.response.use(
         return Promise.reject(new Error(res.msg || '请求失败'))
     },
     (error: AxiosError<ApiResponse>) => {
+        const { setToken } = useUserStore.getState()
+
         if (error.config?.custom?.showLoading) closeLoading()
 
         let errorMessage = '网络请求出错'
@@ -121,7 +127,8 @@ service.interceptors.response.use(
                 case 400: errorMessage = '请求错误'; break
                 case 401:
                     errorMessage = '您的登录已过期'
-                    localStorage.removeItem('token')
+                    setToken('')
+                    forceLoginRedirect()
                     break
                 case 403: errorMessage = '拒绝访问'; break
                 case 404: errorMessage = '请求出错'; break

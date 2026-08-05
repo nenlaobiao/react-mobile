@@ -71,4 +71,27 @@ const router = createBrowserRouter([
     },
 ])
 
+export function forceLoginRedirect(
+    loginPath = '/login'
+) {
+
+    const from =
+        window.location.pathname +
+        window.location.search +
+        window.location.hash
+
+
+    // 已经在登录页，不重复跳转
+    if (window.location.pathname === loginPath) {
+        return
+    }
+
+    router.navigate(loginPath, {
+        replace: true,
+        state: {
+            from
+        }
+    })
+}
+
 export default router

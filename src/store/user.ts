@@ -100,7 +100,7 @@ export const useUserStore = create<UserState>()(persist(
             return data
         },
         resetUserData() {
-            set((state) => ({ ...state, userInfo: defaultUser }))
+            set((state) => ({ ...state, userInfo: defaultUser ,numData: defaultNumData}))
         },
         async getNumData() {
             const { error, data } = await API.user.data();

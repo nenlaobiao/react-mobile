@@ -2,7 +2,7 @@
 import { Navbar, type FormInstanceFunctions } from "tdesign-mobile-react"
 import { useRef, useMemo } from 'react'
 import { ChevronRightIcon, LogoQqFilledIcon, LogoWechatStrokeFilledIcon } from 'tdesign-icons-react';
-import { useNavigate } from 'react-router-dom'
+import { useNavigate ,useLocation} from 'react-router-dom'
 import API from "@/api"
 import { useRouter } from "@/hooks/useRouter"
 import { type LoginParams } from "@/api/user"
@@ -14,8 +14,8 @@ export default function Login() {
     const formRef = useRef<FormInstanceFunctions>(null)
 
     const navigate = useNavigate()
+    const location = useLocation()
     const { redirectBack } = useRouter()
-    const mobile = Form.useWatch('mobile', formRef as any) ?? ''
 
     const rules = useMemo(
         () => ({
