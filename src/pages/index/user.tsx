@@ -1,31 +1,31 @@
 // pages/index/user.tsx
-import {useEffect} from 'react';
-import { Grid, GridItem,Toast } from 'tdesign-mobile-react';
-import { SettingIcon, ServiceIcon,ChevronRightIcon } from 'tdesign-icons-react';
+import { useEffect } from 'react';
+import { Badge, Toast } from 'tdesign-mobile-react';
+import { SettingIcon, ServiceIcon, ChevronRightIcon } from 'tdesign-icons-react';
 import './user.scss'
 import { useUserStore } from "@/store/user"
 import { cdn } from '@/utils/oss';
-import { useRouter} from "@/hooks/useRouter";
+import { useRouter } from "@/hooks/useRouter";
 
 export default function User() {
-    const { userInfo ,numData,updateUserData} = useUserStore();
+    const { userInfo, numData, updateUserData } = useUserStore();
     const { redirectToLogin } = useRouter()
-    const assetsList=[
+    const assetsList = [
         { label: '余额(元)', value: userInfo.money },
         { label: '佣金(元)', value: userInfo.commission },
         { label: '优惠券', value: numData.coupons_num },
         { label: '积分', value: userInfo.score },
     ]
     const orderGridList = [
-        {label:'待付款',imgUrl:'/src/assets/images/index/user/dfk.png',num:numData.order_num.unpaid},
-        {label:'待发货',imgUrl:'/src/assets/images/index/user/dfh.png',num:numData.order_num.nosend},
-        {label:'待收货',imgUrl:'/src/assets/images/index/user/dsh.png',num:numData.order_num.noget},
-        {label:'待评价',imgUrl:'/src/assets/images/index/user/dpj.png',num:numData.order_num.nocomment},
-        {label:'售后/退款',imgUrl:'/src/assets/images/index/user/sh.png',num:numData.order_num.aftersale},
+        { label: '待付款', imgUrl: '/src/assets/images/index/user/dfk.png', num: numData.order_num.unpaid },
+        { label: '待发货', imgUrl: '/src/assets/images/index/user/dfh.png', num: numData.order_num.nosend },
+        { label: '待收货', imgUrl: '/src/assets/images/index/user/dsh.png', num: numData.order_num.noget },
+        { label: '待评价', imgUrl: '/src/assets/images/index/user/dpj.png', num: numData.order_num.nocomment },
+        { label: '售后/退款', imgUrl: '/src/assets/images/index/user/sh.png', num: numData.order_num.aftersale },
     ]
-    useEffect(() =>{
+    useEffect(() => {
         updateUserData()
-    },[])
+    }, [])
 
     function handleClick() {
         Toast('暂未开放');
@@ -50,7 +50,7 @@ export default function User() {
                 </div>
             </div>
             <div className='assets-box p-x-[15px] m-t-[5px] flex items-center justify-between'>
-                {assetsList.map((item, index) => ( 
+                {assetsList.map((item, index) => (
                     <div className="assets-item flex flex-col items-center" key={index}>
                         <div className="assets-value" >{item.value}</div>
                         <div className="assets-label" >{item.label}</div>
@@ -63,18 +63,15 @@ export default function User() {
                     <div className="title">我的订单</div>
                     <div className="allorder " onClick={handleClick}>
                         全部订单
-                        <ChevronRightIcon style={{fontSize:'16px',verticalAlign:'bottom'}} />
+                        <ChevronRightIcon style={{ fontSize: '16px', verticalAlign: 'bottom' }} />
                     </div>
                 </div>
                 <div className="order-grid flex items-center justify-between m-t-[15px]">
                     {orderGridList.map((item, index) => (
                         <div className="order-grid-item flex-1 flex flex-col items-center" key={index} onClick={handleClick}>
-                            {Number(item.num )> 0 && (
-                                <div className="num-box">
-                                    <div className="num">{Number(item.num) > 99 ? '99+' : item.num}</div>
-                                </div>
-                            )}
-                            <img className="order-icon" src={item.imgUrl} alt="" />
+                            <Badge count={item.num} offset={[1, -1]} showZero={false}>
+                                <img className="order-icon" src={item.imgUrl} alt="" />
+                            </Badge>
                             <div className="label m-t-[10px]">{item.label}</div>
                         </div>
                     ))}

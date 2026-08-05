@@ -92,25 +92,6 @@
                     line-height: 17px;
                     color:var(--td-text-color-secondary);
                 }
-                .num-box{
-                    position: relative;
-                    .num{
-                        position: absolute;
-                        top: -8px;
-                        left: 12px;
-                        transform: translateX(-50%);
-                        font-family: PingFangSC;
-                        font-size: 10px;
-                        min-width: 16px;
-                        height: 16px;
-                        line-height: 14px;
-                        border: 1px solid var(--td-bg-color-container);
-                        padding: 0 4.5px;
-                        border-radius: 10px;
-                        background-color: var(--td-error-color-5);
-                        color: var(--td-text-color-anti);
-                    }
-                }
             }
         }
     }
