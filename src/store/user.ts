@@ -3,7 +3,7 @@ import { TokenName } from "@/config"
 import { persist } from 'zustand/middleware'
 import API from "@/api"
 import { type UserInfoState, type UserNumData } from "@/types/user"
-import { isEmpty, cloneDeep, clone } from 'lodash-es';
+import { cloneDeep } from 'lodash-es';
 const defaultUser: UserInfoState = {
     status_text: "",
     gender_text: "",

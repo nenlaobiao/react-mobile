@@ -1,6 +1,4 @@
-import { extend } from 'lodash-es'
 import { get, post, put, del } from './request'
-import { type UserInfoState,type UserNumData } from "@/types/user"
 
 
 // ================= 类型 =================

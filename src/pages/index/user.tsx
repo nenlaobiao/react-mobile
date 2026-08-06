@@ -1,6 +1,6 @@
 // pages/index/user.tsx
 import { useEffect } from 'react';
-import { Grid, GridItem, Badge, Toast } from 'tdesign-mobile-react';
+import { Grid, GridItem, Toast } from 'tdesign-mobile-react';
 import { SettingIcon, ServiceIcon, ChevronRightIcon } from 'tdesign-icons-react';
 import './user.scss'
 import { useUserStore } from "@/store/user"
