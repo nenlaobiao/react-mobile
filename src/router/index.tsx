@@ -1,5 +1,5 @@
 import { createBrowserRouter } from 'react-router-dom'
-import MainLayout from '@/App'
+import MainLayout from '@/Layout'
 import AuthRoute from '@/router/authroute'
 import Home from '@/pages/index/index'
 import Category from '@/pages/shop/category'
@@ -7,6 +7,7 @@ import Cart from '@/pages/shop/cart'
 import User from '@/pages/index/user'
 import Login from '@/pages/login/index'
 import Register from '@/pages/login/register'
+import Search from '@/pages/shop/search'
 
 const router = createBrowserRouter([
     {
@@ -66,6 +67,14 @@ const router = createBrowserRouter([
         element: <Register />,
         handle: {
             title: '注册',
+            auth: false,
+        },
+    },
+    {
+        path: 'search',
+        element: <Search />,
+        handle: {
+            title: '搜索',
             auth: false,
         },
     },

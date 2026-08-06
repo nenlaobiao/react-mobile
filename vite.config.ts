@@ -6,16 +6,6 @@ import UnoCSS from 'unocss/vite'
 export default defineConfig({
   plugins: [react(),UnoCSS()],
   // vite.config.js
-  css: {
-    preprocessorOptions: {
-      less: {
-        modifyVars: {
-          '@prefix': 'any',// 请注意需要与classPrefix保持一致
-        },
-        javascriptEnabled: true,
-      },
-    }
-  },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

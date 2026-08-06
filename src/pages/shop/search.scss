@@ -1,0 +1,116 @@
+// pages/shop/search.scss
+.search-page {
+    min-height: 100vh;
+    background-color: var(--td-bg-color-container);
+
+    .t-navbar__content {
+        background-color: var(--td-bg-color-page);
+        --td-search-clear-icon-size : 14px;
+
+        .t-search {
+            width: 270px;
+            flex: none;
+        }
+
+        .t-search__input-box {
+            height: 36px;
+            background-color: var(--td-bg-color-container);
+            border-color: var(--td-bg-color-container);
+
+            .t-input__keyword {
+                font-size: 14px;
+
+                &::placeholder {
+                    font-size: 14px;
+                }
+            }
+
+            .t-icon {
+                font-size: 18px;
+            }
+
+            &.t-is-focused {
+                border-color: var(--td-bg-color-container);
+            }
+        }
+
+        .search-cancel {
+            font-family: PingFangSC;
+            font-size: 14px;
+            color: var(--td-text-color-primary);
+        }
+    }
+
+    .search-section {
+        margin-top: 8px;
+        padding: 0 15px;
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+
+            .section-title {
+                font-family: PingFangSC;
+                font-size: 15px;
+                font-weight: 500;
+                line-height: 21px;
+                color: var(--td-text-color-primary);
+            }
+
+            .section-action {
+                font-family: PingFangSC;
+                font-size: 13px;
+                color: var(--td-text-color-secondary);
+            }
+        }
+
+        .history-list,
+        .hot-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+            padding: 0;
+
+            .history-item,
+            .hot-item {
+                display: inline-flex;
+                align-items: center;
+                padding: 5px 14px;
+                border-radius: 999px;
+                background-color: var(--td-bg-color-secondarycontainer);
+                font-family: PingFangSC;
+                font-size: 12px;
+                line-height: 18px;
+                color: var(--td-text-color-secondary);
+
+                .hot-rank {
+                    margin-right: 6px;
+                }
+
+                .hot-name {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+            }
+        }
+
+        .history-item {
+            .history-remove {
+                margin-left: 4px;
+                color: var(--td-text-color-placeholder);
+            }
+        }
+
+        .clear-all {
+            margin: 20px auto;
+            text-align: center;
+            font-family: PingFangSC;
+            font-size: 13px;
+            color: var(--td-text-color-placeholder);
+        }
+    }
+}

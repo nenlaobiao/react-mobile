@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Outlet, useMatches } from 'react-router-dom'
 import { TabBar, TabBarItem, Navbar } from 'tdesign-mobile-react';
 import { HomeIcon, CartIcon, AppIcon, UserIcon, } from 'tdesign-icons-react';

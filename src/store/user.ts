@@ -89,7 +89,7 @@ export const useUserStore = create<UserState>()(persist(
             const nowTime = Date.now()
             if (get().lastUpdateTime + 5000 > nowTime) return;
             await get().getUserInfo()
-            get().getNumData()
+            await get().getNumData()
 
         },
         async getUserInfo() {
@@ -100,7 +100,7 @@ export const useUserStore = create<UserState>()(persist(
             return data
         },
         resetUserData() {
-            set((state) => ({ ...state, userInfo: defaultUser ,numData: defaultNumData}))
+            set((state) => ({ ...state, userInfo: cloneDeep(defaultUser) ,numData: cloneDeep(defaultNumData)}))
         },
         async getNumData() {
             const { error, data } = await API.user.data();
