@@ -1,4 +1,4 @@
-// pages/shop/search.tsx
+// src/pages/shop/search.tsx
 import { useState } from 'react'
 import { Navbar, Search, Toast } from 'tdesign-mobile-react'
 import { CloseIcon, DeleteIcon } from 'tdesign-icons-react'

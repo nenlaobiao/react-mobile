@@ -1,4 +1,4 @@
-// pages/index/user.tsx
+// src/pages/index/user.tsx
 import { useEffect } from 'react';
 import { Grid, GridItem, Toast } from 'tdesign-mobile-react';
 import { SettingIcon, ServiceIcon, ChevronRightIcon } from 'tdesign-icons-react';
@@ -36,6 +36,7 @@ export default function User() {
     function tapUserInfo() {
         if (!isLogin) {
             redirectToLogin()
+            return
         }
         handleClick()
     }

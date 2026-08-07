@@ -1,58 +1,32 @@
 import { createBrowserRouter } from 'react-router-dom'
 import MainLayout from '@/Layout'
 import AuthRoute from '@/router/authroute'
-import Home from '@/pages/index/index'
-import Category from '@/pages/shop/category'
-import Cart from '@/pages/shop/cart'
-import User from '@/pages/index/user'
 import Login from '@/pages/login/index'
 import Register from '@/pages/login/register'
-import Search from '@/pages/shop/search'
+
+import { indexRoutes } from '@/pages/index/router'
+import { shopRoutes } from '@/pages/shop/router'
+import { publicRoutes } from '@/pages/public/router'
+import { userRoutes } from '@/pages/user/router'
 
 const router = createBrowserRouter([
     {
         path: '/',
         element: <MainLayout />,
-        children: [
-            {
-                index: true,
-                element: <Home />,
-                handle: {
-                    title: '首页',
-                    auth: false,
-                },
-            },
-            {
-                path: "category",
-                element: <Category />,
-                handle: {
-                    title: '分类',
-                    auth: false,
-                },
-            },
-            {
-                path: "cart",
-                element: <Cart />,
-                handle: {
-                    title: '购物车',
-                    auth: false,
-                },
-            },
-            {
-                path: 'user',
-                element: <User />,
-                handle: {
-                    noNavbar: true,
-                    auth: false,
-                },
-            },
-        ],
+        children: indexRoutes,
     },
     {
+        path: 'user',
         element: <AuthRoute />,
-        children: [
-
-        ]
+        children: userRoutes
+    },
+    {
+        path: 'public',
+        children: publicRoutes
+    },
+    {
+        path: 'shop',
+        children: shopRoutes
     },
     {
         path: 'login',
@@ -70,14 +44,7 @@ const router = createBrowserRouter([
             auth: false,
         },
     },
-    {
-        path: 'search',
-        element: <Search />,
-        handle: {
-            title: '搜索',
-            auth: false,
-        },
-    },
+
 ])
 
 export function forceLoginRedirect(

@@ -1,4 +1,4 @@
-// pages/login/index.tsx
+// src/pages/login/index.tsx
 import { Navbar, type FormInstanceFunctions } from "tdesign-mobile-react"
 import { useRef, useMemo } from 'react'
 import { ChevronRightIcon, LogoQqFilledIcon, LogoWechatStrokeFilledIcon } from 'tdesign-icons-react';

@@ -1,4 +1,4 @@
-// pages/index/index.tsx
+// src/pages/index/index.tsx
 export default function Home() {
     
     function changeTheme(mode: 'light' | 'dark') {

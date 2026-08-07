@@ -18,6 +18,9 @@ src/
 - api:
   所有接口请求
 
+- components:
+  公共组件
+
 - hooks:
   可复用业务逻辑
 
