@@ -1,13 +1,15 @@
-// src/pages/index/router.tsx
-import { lazy} from "react"
-import type { RouteObject } from 'react-router-dom'
+// src/pages/index/routes.tsx
+import MainLayout from '@/Layout'
+import Index from "./index"
+import Category from "./category"
+import Cart from "./cart"
+import User from "./user"
 
-const Index = lazy(() => import('./index'))
-const Category = lazy(() => import('./category'))
-const Cart = lazy(() => import('./cart'))
-const User = lazy(() => import('./user'))
-
-export const indexRoutes: RouteObject[] =[
+export default [
+    {
+        path: '/',
+        element: <MainLayout />,
+        children: [
             {
                 index: true,
                 element: <Index />,
@@ -45,4 +47,7 @@ export const indexRoutes: RouteObject[] =[
                     tabbar: true,
                 },
             },
+        ],
+    },
+
 ]

@@ -1,33 +1,14 @@
-import { createBrowserRouter } from 'react-router-dom'
-import MainLayout from '@/Layout'
-import AuthRoute from '@/router/authroute'
+import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import Login from '@/pages/login/index'
 import Register from '@/pages/login/register'
 
-import { indexRoutes } from '@/pages/index/router'
-import { shopRoutes } from '@/pages/shop/router'
-import { publicRoutes } from '@/pages/public/router'
-import { userRoutes } from '@/pages/user/router'
+const modules = import.meta.glob('../pages/**/routes.tsx', { eager: true }) as
+    Record<string, { default: RouteObject[] }>
+
+const featureRoutes = Object.values(modules).flatMap(m => m.default)
 
 const router = createBrowserRouter([
-    {
-        path: '/',
-        element: <MainLayout />,
-        children: indexRoutes,
-    },
-    {
-        path: 'user',
-        element: <AuthRoute />,
-        children: userRoutes
-    },
-    {
-        path: 'public',
-        children: publicRoutes
-    },
-    {
-        path: 'shop',
-        children: shopRoutes
-    },
+    ...featureRoutes,
     {
         path: 'login',
         element: <Login />,
