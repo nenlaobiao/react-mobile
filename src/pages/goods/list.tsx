@@ -3,14 +3,14 @@ import { useEffect, useState } from "react"
 import API from "@/api"
 import GoodsRow from "@/components/goods-row";
 import _ from "lodash"
-import type { GoodsDetail } from "@/types/goods";
+import type { GoodsItem } from "@/types/goods";
 import type { SheepList } from "@/types/request"
-
+import './list.scss'
 
 
 export default function List() {
 
-    const pagination: SheepList<GoodsDetail> = {
+    const pagination: SheepList<GoodsItem> = {
         data: [],
         current_page: 1,
         total: 1,
@@ -83,7 +83,9 @@ export default function List() {
 
     return (
         <div className="list pages-bg-white">
-            { state.pagination.data.map(item=><GoodsRow data={item} key={item.id} />) }
+            { state.pagination.data.map(item=><GoodsRow data={item} key={item.id} >
+                <div className="text">你好</div>
+            </GoodsRow>) }
             
             <div>{state.loadStatus}</div>
         </div>

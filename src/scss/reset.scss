@@ -1,5 +1,3 @@
-
-
 /* =========================
    基础重置
 ========================= */
@@ -28,7 +26,7 @@ body,
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  font-size:37.5PX;
+  font-size: 37.5PX;
 }
 
 
@@ -100,10 +98,12 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
 * {
   -webkit-tap-highlight-color: transparent;
   box-sizing: border-box;
 }
+
 img {
   -webkit-touch-callout: none;
 }
@@ -111,8 +111,29 @@ img {
 body {
   padding-bottom: env(safe-area-inset-bottom);
 }
+
 .ss-hover-class:active {
-  background-color:#a6a6a6;
-  opacity:0.6;
+  background-color: #a6a6a6;
+  opacity: 0.6;
   transform: translate(1px, 1px);
+}
+
+/* =========================
+   滚动条（全局隐藏）
+========================= */
+
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html {
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+/* iOS 惯性滚动 */
+* {
+  -webkit-overflow-scrolling: touch;
 }
