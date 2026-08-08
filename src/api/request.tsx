@@ -50,6 +50,7 @@ const service: AxiosInstance = axios.create({
     baseURL: BaseUrl,
     timeout: 8000,
     headers: {
+        platform:'H5',
         'Content-Type': 'application/json;charset=utf-8'
     }
 })
@@ -105,15 +106,17 @@ service.interceptors.response.use(
         if (res.error === 0) {
             if (res.msg && config.custom?.showSuccess) {
                 console.log('成功:', config.custom.successMsg || res.msg)
+                Toast(config.custom.successMsg || res.msg)
             }
-            return response
+        }else{
+            // 业务错误
+            if (config.custom?.showError) {
+                console.error('错误:', config.custom.errorMsg || res.msg || '服务器开小差啦,请稍后再试~')
+                Toast(config.custom.errorMsg || res.msg)
+            }
         }
 
-        // 业务错误
-        if (config.custom?.showError) {
-            console.error('错误:', config.custom.errorMsg || res.msg || '服务器开小差啦,请稍后再试~')
-        }
-        return Promise.reject(new Error(res.msg || '请求失败'))
+        return response
     },
     (error: AxiosError<ApiResponse>) => {
         const { setToken } = useUserStore.getState()

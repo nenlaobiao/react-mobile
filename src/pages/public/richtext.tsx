@@ -1,9 +1,9 @@
 // src/pages/public/richtext.tsx
-import CRichText from '@/components/CRichText'
+import CHtml from '@/components/c-html'
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from 'react'
 import API from '@/api'
-export default function richtext() {
+export default function Richtext() {
     const [searchParams] = useSearchParams();
 
     const id = searchParams.get("id");
@@ -22,6 +22,6 @@ export default function richtext() {
     }, []);
 
     return (
-        <CRichText html={html} />
+        <CHtml html={html} />
     );
 }

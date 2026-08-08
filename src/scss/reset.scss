@@ -102,6 +102,7 @@ a {
 }
 * {
   -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
 }
 img {
   -webkit-touch-callout: none;

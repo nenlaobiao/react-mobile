@@ -1,12 +1,12 @@
-// src/pages/shop/routes.tsx
+// src/pages/goods/routes.tsx
 import { lazy } from 'react'
 
 const Search = lazy(() => import('./search'))
-const Category = lazy(() => import('../index/category'))
+const List = lazy(() => import('./list'))
 
 export default [
   {
-    path: 'shop',
+    path: 'goods',
     children: [
 
       {
@@ -14,8 +14,8 @@ export default [
         element: <Search />,
       },
       {
-        path: 'category',
-        element: <Category />,
+        path: 'list',
+        element: <List />,
       },
     ]
   }

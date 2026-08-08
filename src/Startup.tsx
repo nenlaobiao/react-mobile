@@ -1,12 +1,23 @@
-import { useEffect } from 'react'
-import { useAppStore } from '@/store/app'
+import { useEffect,useState } from 'react'
+import { Loading } from 'tdesign-mobile-react'
+import {useAppStore } from "@/store/app"
 import './Startup.scss'
 interface Props {
     children: React.ReactNode
 }
 
 export default function Startup({ children }: Props) {
+    const { initDone, init } = useAppStore()
+    const [state,setState] = useState({
+        msg:'加载中...'
+    })
     const isFirst = useAppStore(state => state.isFirst)
+    useEffect(()=>{
+        init().then(msg=>setState({msg}))
+        
+    },[])
+
+    if(!initDone) return <Loading loading={true} text={state.msg} fullscreen />
     if (isFirst) {
         return (
             <div className="startup p-x-[30px] flex flex-col">

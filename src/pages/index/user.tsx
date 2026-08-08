@@ -44,7 +44,7 @@ export default function User() {
         Toast('暂未开放');
     }
     return (
-        <div className="user-page">
+        <div className="user-page pages-bg-gray">
             <div className="top-box flex">
                 <div className='user-info flex items-center flex-1' onClick={tapUserInfo}>
                     <img className='user-avatar' src={cdn(userInfo.avatar)} alt="" />
