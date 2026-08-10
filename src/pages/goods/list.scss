@@ -1,4 +1,57 @@
 // src/pages/goods/list.scss
-.text{
+.t-list__loading--wrapper {
+    line-height: 26px;
+}
+
+.text {
     font-size: 16px;
+}
+
+.goodslist {
+    .t-badge__content {
+        line-height: 12px;
+    }
+
+    .t-navbar__content {
+        background-color: var(--td-bg-color-page);
+        --td-search-clear-icon-size: 14px;
+
+        .t-search {
+            width: 270px;
+            flex: none;
+        }
+
+        .t-search__input-box {
+            height: 36px;
+            background-color: var(--td-bg-color-container);
+            border-color: var(--td-bg-color-container);
+
+            .t-input__keyword {
+                font-size: 14px;
+
+                &::placeholder {
+                    font-size: 14px;
+                }
+            }
+
+            .t-icon {
+                font-size: 18px;
+            }
+
+            &.t-is-focused {
+                border-color: var(--td-bg-color-container);
+            }
+        }
+
+        .search-cancel {
+            font-family: PingFangSC;
+            font-size: 14px;
+            color: var(--td-text-color-primary);
+        }
+    }
+
+    .list-box {
+        height: calc(100vh - 48px);
+        overflow-y: auto;
+    }
 }
