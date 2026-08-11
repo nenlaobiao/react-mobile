@@ -25,7 +25,7 @@ interface TabItem {
 }
 
 export default function GoodsList() {
-    const { back,query } = useRouter()
+    const { back, query } = useRouter()
     const listRef = useRef<HTMLDivElement>(null);
     const [refreshing, setRefreshing] = useState(false);
     const pagination: SheepList<GoodsItem> = {
@@ -38,7 +38,7 @@ export default function GoodsList() {
         pagination: cloneDeep(pagination),
         currentSort: '',
         currentOrder: 'desc',
-        currentFilter:0,
+        currentFilter: 0,
         currentTab: 0,
         curFilter: '' as string | number,
         showFilter: false,
@@ -121,7 +121,7 @@ export default function GoodsList() {
             keyword: e
         }))
     }
-    function onRefresh(currentSort:string, currentOrder:string, categoryId:number, keyword:string) {
+    function onRefresh(currentSort: string, currentOrder: string, categoryId: number, keyword: string) {
         setState((prev) => ({
             ...prev,
             pagination: cloneDeep(pagination)
@@ -162,7 +162,7 @@ export default function GoodsList() {
         if (!!tab?.list?.length) {
             setState((prev) => ({
                 ...prev,
-                currentFilter:currentTab,
+                currentFilter: currentTab,
                 filterList: tab.list!,
                 showFilter: true,
             }))
@@ -185,14 +185,14 @@ export default function GoodsList() {
         }))
         onRefresh(currentSort, currentOrder, state.categoryId, state.keyword)
     }
-    function tapFilter(item:TabItemList,index:number){
+    function tapFilter(item: TabItemList, index: number) {
         setState((prev) => ({
             ...prev,
-            showFilter:false,
-            curFilter:index,
-            currentTab:prev.currentFilter,
-            currentSort:item.sort,
-            currentOrder:item.order
+            showFilter: false,
+            curFilter: index,
+            currentTab: prev.currentFilter,
+            currentSort: item.sort,
+            currentOrder: item.order
         }))
         onRefresh(item.sort, item.order, state.categoryId, state.keyword)
     }
@@ -239,14 +239,14 @@ export default function GoodsList() {
                     onVisibleChange={handleVisibleChange}
                 >
                     {state.filterList?.map((item, index) => (
-                        <div className={clsx('filter-item flex items-center justify-between p-x-[15px]',{active:state.curFilter === index})} key={item.sort} onClick={()=>tapFilter(item,index)}>
+                        <div className={clsx('filter-item flex items-center justify-between p-x-[15px]', { active: state.curFilter === index })} key={item.sort} onClick={() => tapFilter(item, index)}>
                             <div className="item-label">{item.label}</div>
                             {state.curFilter === index && <CheckIcon size={16} />}
                         </div>
                     ))}
                 </Popup>
             </div>
-            <PullDownRefresh value={refreshing} onChange={(val) => setRefreshing(val)} onRefresh={()=>onRefresh(state.currentSort, state.currentOrder, state.categoryId, state.keyword)}>
+            <PullDownRefresh value={refreshing} onChange={(val) => setRefreshing(val)} onRefresh={() => onRefresh(state.currentSort, state.currentOrder, state.categoryId, state.keyword)}>
                 <div ref={listRef} className="list-box pages-bg-white p-[10px]">
                     <List asyncLoading={refreshing ? '' : state.loadStatus} onScroll={onScroll} onLoadMore={onLoadData}>
                         {state.pagination.data.map(item => (
