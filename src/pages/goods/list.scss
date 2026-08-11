@@ -2,7 +2,6 @@
 .t-list__loading--wrapper {
     line-height: 26px;
 }
-
 .text {
     font-size: 16px;
 }
@@ -11,7 +10,9 @@
     .t-badge__content {
         line-height: 12px;
     }
-
+    .t-empty{
+        padding-top: 180px;
+    }
     .t-navbar__content {
         background-color: var(--td-bg-color-page);
         --td-search-clear-icon-size: 14px;
@@ -51,7 +52,55 @@
     }
 
     .list-box {
-        height: calc(100vh - 48px);
+        height: calc(100vh - 48px - 44px);
         overflow-y: auto;
+        .goodscart{
+            line-height: 20px;
+            .goodscart-box{
+                color: var(--td-text-color-anti);
+                background-color: var(--td-brand-color);
+                height: 24px;
+                width: 24px;
+                border-radius: 50%;
+            }
+        }
+    }
+    .tabBox{
+        position: relative;
+        .t-popup{
+            position: absolute;
+            top: 44px;
+            z-index: 9;
+        }
+        .t-overlay{
+            z-index: 8 !important;
+        }
+        .tabBox-optbox{
+            height: 44px;
+            position: relative;
+            z-index: 10;
+            .tabBox-item{
+                font-size: 14px;
+                line-height: 18px;
+                color:var(--td-text-color-secondary)
+            }
+            .active{
+                color:var(--td-brand-color)
+            }
+        }
+        .filter-item{
+            height: 40px;
+            .item-label{
+                line-height: 16px;
+                color: var(--td-text-color-primary);
+                font-size: 14px;
+            }
+        }
+        .active{
+            color:var(--td-brand-color);
+            .item-label{
+                color: var(--td-brand-color);
+            }
+        }
     }
 }

@@ -4,8 +4,10 @@ import path from 'node:path'
 import UnoCSS from 'unocss/vite'
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),UnoCSS()],
-  // vite.config.js
+  plugins: [
+    react(),
+    UnoCSS()
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),

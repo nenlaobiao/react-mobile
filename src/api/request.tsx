@@ -31,7 +31,7 @@ function showLoading(msg: string) {
             direction: 'column',
             duration: 10000,
             showOverlay: true,
-            icon: <Loading theme="spinner" />,
+            icon: <Loading theme="spinner" className="loading-white" />,
         });
     }
 }

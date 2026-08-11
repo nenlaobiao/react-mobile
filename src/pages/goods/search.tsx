@@ -20,7 +20,7 @@ const hotWords = [
 ]
 
 export default function SearchPage() {
-    const { back } = useRouter()
+    const { back ,go} = useRouter()
     const history = useSearchStore(state => state.history)
     const addHistory = useSearchStore(state => state.addHistory)
     const removeHistory = useSearchStore(state => state.removeHistory)
@@ -33,8 +33,8 @@ export default function SearchPage() {
         const kw = value.trim()
         if (!kw) return
         addHistory(kw)
-        setKeyword('')
-        Toast.success(`搜索：${kw}`)
+        setKeyword(kw)
+        go('/goods/list',{keyword:kw})
     }
 
     function toggleDeleteMode() {

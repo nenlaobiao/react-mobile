@@ -1,4 +1,4 @@
-// src/components/goods-row/index.tsx
+// src/components/goods-card/index.tsx
 import type React from "react" 
 import type { GoodsItem } from "@/types/goods"
 import  clsx from "clsx"
@@ -10,9 +10,9 @@ interface Props{
     line?:boolean,
     children?:React.ReactNode
 }
-export default function GoodsRow ({data,line=true,children}:Props){
+export default function GoodsCard ({data,line=true,children}:Props){
     return (
-        <div className="goods-row flex h-[100px]">
+        <div className="goods-card flex h-[100px]">
             <img className="goods-image " src={cdn(data.image)}  alt="商品图片"/>
             <div className={clsx("goods-info  h-[100px] m-l-[15px] p-b-[10px] flex-1 flex flex-col justify-between",{bottomline:line})} >
                 <div className="goods-info-top">
