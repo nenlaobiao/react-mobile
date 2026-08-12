@@ -52,6 +52,7 @@ export default function SearchPage() {
                         shape="round"
                         placeholder="吃出美好生活"
                         value={keyword}
+                        focus
                         onChange={setKeyword}
                         onSearch={(context) => handleSearch(context?.value ?? '')}
                         onSubmit={({ value }) => handleSearch(value)}
@@ -67,7 +68,7 @@ export default function SearchPage() {
                     <div className="section-header">
                         <span className="section-title">搜索历史</span>
                         <span className="section-action" onClick={toggleDeleteMode}>
-                            {deleteMode ? '完成' : <DeleteIcon style={{ fontSize: '18px', verticalAlign: 'middle' }} />}
+                            {deleteMode ? '完成' : <DeleteIcon className='delIcon' />}
                         </span>
                     </div>
                     <div className="history-list">
@@ -81,7 +82,6 @@ export default function SearchPage() {
                                 {deleteMode && (
                                     <CloseIcon
                                         className="history-remove"
-                                        style={{ fontSize: '14px', verticalAlign: 'middle' }}
                                         onClick={() => removeHistory(item)}
                                     />
                                 )}

@@ -15,29 +15,14 @@
     }
     .t-navbar__content {
         background-color: var(--td-bg-color-page);
-        --td-search-clear-icon-size: 14px;
 
         .t-search {
             width: 270px;
-            flex: none;
         }
 
         .t-search__input-box {
-            height: 36px;
             background-color: var(--td-bg-color-container);
             border-color: var(--td-bg-color-container);
-
-            .t-input__keyword {
-                font-size: 14px;
-
-                &::placeholder {
-                    font-size: 14px;
-                }
-            }
-
-            .t-icon {
-                font-size: 18px;
-            }
 
             &.t-is-focused {
                 border-color: var(--td-bg-color-container);

@@ -13,6 +13,7 @@ export default function Home() {
                     <div onClick={() => go('/goods/search')}>
                         <Search
                             shape="round"
+                            readonly
                             placeholder="吃出美好生活"
                         />
                     </div>
