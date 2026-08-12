@@ -1,14 +1,13 @@
 // src/pages/login/register.tsx
 import { Navbar ,type FormInstanceFunctions } from "tdesign-mobile-react"
-import { useState, useRef, useMemo } from 'react'
+import { useRef, useMemo } from 'react'
 import { ChevronRightIcon, LogoQqFilledIcon, LogoWechatStrokeFilledIcon } from 'tdesign-icons-react';
 import { useNavigate } from 'react-router-dom'
 import { useSmsCode } from '@/hooks/smsCode'
 import { useRouter } from "@/hooks/useRouter"
 import API from "@/api"
 import {type SmsRegisterParams } from "@/api/user"
-import clsx from 'clsx'
-import { Button, Form, Input, Toast, RadioGroup, Rate, Stepper, Textarea } from 'tdesign-mobile-react';
+import { Button, Form, Input, Toast} from 'tdesign-mobile-react';
 import './index.scss'
 
 export default function Register() {
@@ -33,13 +32,6 @@ export default function Register() {
                 redirectBack()
             }
         }
-    }
-    function changeTheme(mode: 'light' | 'dark') {
-        document.documentElement.setAttribute(
-            'theme-mode',
-            mode
-        )
-
     }
     const otherLogin = [
         {

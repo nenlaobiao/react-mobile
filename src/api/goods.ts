@@ -1,5 +1,5 @@
 // src/api/goods.ts
-import { get, post, put, del } from './request'
+import { get} from './request'
 import type { GoodsDetail ,GoodsItem} from "@/types/goods"
 import type { SheepList } from "@/types/request"
 

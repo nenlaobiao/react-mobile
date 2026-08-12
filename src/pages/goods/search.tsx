@@ -1,6 +1,6 @@
 // src/pages/goods/search.tsx
 import { useState } from 'react'
-import { Navbar, Search, Toast } from 'tdesign-mobile-react'
+import { Navbar, Search } from 'tdesign-mobile-react'
 import { CloseIcon, DeleteIcon } from 'tdesign-icons-react'
 import { useRouter } from '@/hooks/useRouter'
 import { useSearchStore } from '@/store/search'

@@ -1,20 +1,27 @@
 // src/pages/public/richtext.tsx
 import CHtml from '@/components/c-html'
-import { useSearchParams } from "react-router-dom";
+import { Navbar } from 'tdesign-mobile-react';
 import { useEffect, useState } from 'react'
+import { useRouter } from '@/hooks/useRouter';
 import API from '@/api'
 export default function Richtext() {
-    const [searchParams] = useSearchParams();
+    const {query,back} = useRouter();
 
-    const id = searchParams.get("id");
-    const [html, setHtml] = useState('');
+    const [richtext, setRichtext] = useState({
+        title:'',
+        content:''
+    });
 
     useEffect(() => {
         const fetchRichtext = async () => {
-            if (!id) return;
-            const { error, data } = await API.app.getRichtext(id);
+            if (!query.id) return;
+            const { error, data } = await API.app.getRichtext(query.id);
             if (error === 0) {
-                setHtml(data.content);
+                setRichtext((prev)=>({
+                    ...prev,
+                    title:data.title,
+                    content:data.content,
+                }))
             }
         };
 
@@ -22,6 +29,9 @@ export default function Richtext() {
     }, []);
 
     return (
-        <CHtml html={html} />
+        <div>
+            {richtext.title && <Navbar leftArrow title={richtext.title} onLeftClick={()=>back()}/>}
+            <CHtml html={richtext.content} />
+        </div>
     );
 }

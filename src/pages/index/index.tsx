@@ -4,13 +4,6 @@ import { Search, Navbar } from "tdesign-mobile-react"
 import "./index.scss"
 export default function Home() {
     const { go } = useRouter()
-    function changeTheme(mode: 'light' | 'dark') {
-        document.documentElement.setAttribute(
-            'theme-mode',
-            mode
-        )
-
-    }
     return (
         <div className="pages-bg-white">
             <Navbar

@@ -1,5 +1,5 @@
 // src/api/app.ts
-import { get, post, put, del } from './request'
+import { get, post } from './request'
 import type {RootConfig} from "@/types/app"
 
 // ================= 类型 =================

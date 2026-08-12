@@ -1,5 +1,5 @@
 import { useNavigate, useLocation, Outlet, useMatches } from 'react-router-dom'
-import { TabBar, TabBarItem, Navbar } from 'tdesign-mobile-react';
+import { TabBar, TabBarItem } from 'tdesign-mobile-react';
 import { Suspense } from 'react';
 import { HomeIcon, CartIcon, AppIcon, UserIcon, } from 'tdesign-icons-react';
 import type { UIMatch } from 'react-router-dom'
