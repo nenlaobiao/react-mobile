@@ -10,14 +10,16 @@
 }
 
 :root{
+
     --td-navbar-height:48px;
     --td-navbar-left-arrow-size:24px;
-
+    
     --td-search-height: 36px;
     --td-search-clear-icon-size:10px;
     --td-search-icon-size:18px;
     --td-search-font: 14px / 16px pingfang sc, microsoft yahei, arial regular;
-
+    
+    --td-font-body-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
     --td-tab-bar-height:40px;
     .t-tab-bar-item__icon{
         height: 20px !important;

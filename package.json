@@ -20,7 +20,7 @@
     "react-dom": "^19.2.7",
     "react-router-dom": "^7.18.1",
     "tdesign-icons-react": "^0.6.6",
-    "tdesign-mobile-react": "^0.23.1",
+    "tdesign-mobile-react": "^0.23.3",
     "zustand": "^5.0.14"
   },
   "devDependencies": {

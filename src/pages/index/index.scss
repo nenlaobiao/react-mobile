@@ -1,22 +1,39 @@
-    .t-navbar__content {
-        background-color: var(--td-bg-color-page);
+    .index-page{
 
-        .t-search {
-            width: 270px;
+        .t-navbar__content {
+            background-color: var(--td-brand-color);
         }
-
-        .t-search__input-box {
-            background-color: var(--td-bg-color-container);
-            border-color: var(--td-bg-color-container);
-
-            &.t-is-focused {
-                border-color: var(--td-bg-color-container);
+    
+        .t-search {
+            .t-search__input-box {
+                background-color: var(--td-bg-color-component-disabled);
+                border-color: var(--td-bg-color-component-disabled);
+    
+                &.t-is-focused {
+                    border-color: var(--td-bg-color-component-disabled);
+                }
             }
         }
-
-        .search-cancel {
-            font-family: PingFangSC;
-            font-size: 14px;
-            color: var(--td-text-color-primary);
+        .navbar-left{
+            height: 40px;
+            font-size: 15px;
+            color:var(--td-text-color-anti);
+            line-height: 14px;
+        }
+        .navbar-right{
+            height: 40px;
+            font-size: 20px;
+            color:var(--td-text-color-anti);
+            line-height: 14px;
+        }
+        .sticky-content{
+            background-color: var(--td-bg-color-page);
+        }
+        .isFixed.sticky-content{
+            background-color: var(--td-brand-color);
+        }
+        .t-swiper{
+            height: 120px !important;
         }
     }
+
