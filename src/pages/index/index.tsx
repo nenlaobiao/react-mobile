@@ -2,37 +2,46 @@
 import { useRouter } from "@/hooks/useRouter"
 import { Search, Navbar, Sticky, Toast, Swiper } from "tdesign-mobile-react"
 import { LocationIcon, CaretDownSmallIcon, ChatMessageIcon, ScanIcon } from "tdesign-icons-react"
-import { useState } from "react"
+import { cdn } from "@/utils/oss"
+import API from "@/api"
+import type {GoodsItem} from "@/types/goods"
+import { useEffect ,useState} from "react"
+import GoodsCard from "@/components/goods-card"
 import clsx from "clsx"
 import "./index.scss"
 export default function Home() {
     const { go } = useRouter()
     const [stickyIsFixed, setStickyIsFixed] = useState(false)
+    const [goods,setGoods ] = useState({
+        list:[] as GoodsItem[] ,
+        page:0,
+        loadStatus:'',
+    })
     function onTapMsg(msg: string) {
         Toast(msg)
     }
-    const imageCdn = 'https://tdesign.gtimg.com/mobile/demos';
     const imageList = [
-        `${imageCdn}/swiper1.png`,
-        `${imageCdn}/swiper2.png`,
-        `${imageCdn}/swiper1.png`,
-        `${imageCdn}/swiper2.png`,
-        `${imageCdn}/swiper1.png`,
+        "/storage/decorate/20221115/045e097320773c23321a2d3a33a9da0b.png",
     ];
-
-    const swiperItems = () => (
-        <>
-            {imageList.map((item, index) => (
-                <Swiper.SwiperItem key={index}>
-                    <img style={{ height: '100%' }} src={item} />
-                </Swiper.SwiperItem>
-            ))}
-        </>
-    );
+    useEffect(()=>{
+        getGoodsList()
+    },[])
     function onStickyScroll(isFixed: boolean) {
         if (stickyIsFixed != isFixed) {
             setStickyIsFixed(isFixed)
         }
+    }
+    async function getGoodsList() {
+        let {error,data} = await API.goods.list()
+        if (error == 0) {
+            console.log('getGoodsList',data)
+            setGoods((prev)=>({
+                ...prev,
+                page:data.current_page,
+                list:data.data
+            }))
+        }
+
     }
     return (
         <div className="index-page pages-bg-gray">
@@ -67,26 +76,18 @@ export default function Home() {
                     defaultCurrent={1}
                     navigation={{ type: 'dots-bar' }}
                 >
-                    {swiperItems()}
+                    {imageList.map((item, index) => (
+                        <Swiper.SwiperItem key={index}>
+                            <img style={{ height: '100%' ,objectFit:"fill"}} src={cdn(item)} />
+                        </Swiper.SwiperItem>
+                    ))}
                 </Swiper>
             </div>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
-            <p>11111</p>
+           <div className="goodsList p-x-[10px]">
+                {goods.list.map(goods=>(
+                    <GoodsCard type="col" data={goods} key={goods.id}/>
+                ))}
+           </div>
 
         </div>
     )

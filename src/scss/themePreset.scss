@@ -1,30 +1,49 @@
-.pages-bg-white{
+.pages-bg-white {
     background-color: var(--td-bg-color-container);
 }
-.pages-bg-gray{
+
+.pages-bg-gray {
     background-color: var(--td-bg-color-page);
 }
 
-.loading-white{
-    --td-loading-line-bg-color:var(--td-text-color-anti)
+.loading-white {
+    --td-loading-line-bg-color: var(--td-text-color-anti)
 }
 
-:root{
+:root {
 
-    --td-navbar-height:48px;
-    --td-navbar-left-arrow-size:24px;
-    
+    // Navbar
+    --td-navbar-height: 48px;
+    --td-navbar-left-arrow-size: 24px;
+
+    // Search
     --td-search-height: 36px;
-    --td-search-clear-icon-size:10px;
-    --td-search-icon-size:18px;
+    --td-search-clear-icon-size: 10px;
+    --td-search-icon-size: 18px;
     --td-search-font: 14px / 16px pingfang sc, microsoft yahei, arial regular;
-    
-    --td-font-body-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
-    --td-tab-bar-height:40px;
-    .t-tab-bar-item__icon{
+
+    // Tabbar
+    --td-tab-bar-height: 40px;
+
+    .t-tab-bar-item__icon {
         height: 20px !important;
-        .t-icon{
+
+        .t-icon {
             font-size: 20px !important;
         }
     }
+
+    // Badge
+    --td-badge-font:12px / 14px pingfang sc, microsoft yahei, arial regular;
+    
+    // Toast
+    --td-toast-column-icon-size:32px;
+
+
+    // font
+    --td-font-body-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
+    --td-font-mark-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
+    --td-font-body-medium: 14px / 16px pingfang sc, microsoft yahei, arial regular;
+    --td-badge-font:12px / 14px pingfang sc, microsoft yahei, arial regular;
+
 }

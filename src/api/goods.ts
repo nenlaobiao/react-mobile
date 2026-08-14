@@ -5,25 +5,25 @@ import type { SheepList } from "@/types/request"
 
 interface GoodsListParams {
     /** 排序方式 价格、销量、*/
-    sort: string
+    sort?: string
     /** 正序、倒叙 */
-    order: string
+    order?: string
     /** 分类id */
-    category_id: string | number
+    category_id?: string | number
     /** 搜索词 */
-    keyword: string
+    keyword?: string
     /** 分页 */
-    page: number
+    page?: number
     /** 每页数量 */
-    list_rows: number
+    list_rows?: number
 }
 
 /** 商品详情 */
 export const detail = (id: string, params: object) => get<GoodsDetail>(`goods/goods/${id}`, params)
 /** 商品列表 */
-export const list = (params: GoodsListParams) => get<SheepList<GoodsItem>>('goods/goods', params)
+export const list = (params: GoodsListParams = {}) => get<SheepList<GoodsItem>>('goods/goods', params)
 /** 查询商品 */
-export const ids = (params: object) => get<SheepList<GoodsItem>>('goods/goods/ids', params)
+export const ids = (ids: string) => get<GoodsItem[]>('goods/goods/ids', {ids})
 /** 商品评论 */
 export const comment = (id: string, params: object) => get(`goods/comment/${id}`, params)
 /** 商品评论类型 */
