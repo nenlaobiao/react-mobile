@@ -12,6 +12,8 @@
 
 :root {
 
+    --td-font-family: pingfang sc, microsoft yahei, arial regular;
+    
     // Navbar
     --td-navbar-height: 48px;
     --td-navbar-left-arrow-size: 24px;
@@ -20,7 +22,7 @@
     --td-search-height: 36px;
     --td-search-clear-icon-size: 10px;
     --td-search-icon-size: 18px;
-    --td-search-font: 14px / 16px pingfang sc, microsoft yahei, arial regular;
+    --td-search-font: 14px / 16px var(--td-font-family);
 
     // Tabbar
     --td-tab-bar-height: 40px;
@@ -34,16 +36,24 @@
     }
 
     // Badge
-    --td-badge-font:12px / 14px pingfang sc, microsoft yahei, arial regular;
+    --td-badge-font:12px / 14px var(--td-font-family);
     
     // Toast
     --td-toast-column-icon-size:32px;
 
+    // button 
+    --td-button-medium-height:40px;
+    --td-button-medium-font:16px / 18px var(--td-font-family);
 
     // font
-    --td-font-body-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
-    --td-font-mark-extraSmall: 12px / 14px pingfang sc, microsoft yahei, arial regular;
-    --td-font-body-medium: 14px / 16px pingfang sc, microsoft yahei, arial regular;
-    --td-badge-font:12px / 14px pingfang sc, microsoft yahei, arial regular;
+
+    --td-grid-item-text-small-font: 12px / 16px var(--td-font-family);
+    --td-font-mark-extraSmall: 12px / 14px var(--td-font-family);
+
+    --td-font-body-extraSmall: 12px / 14px var(--td-font-family);
+    --td-font-body-large: 16px / 18px var(--td-font-family);
+    --td-font-body-medium: 14px / 16px var(--td-font-family);
+
+    --td-badge-font:12px / 14px var(--td-font-family);
 
 }
