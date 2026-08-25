@@ -37,7 +37,7 @@ export default function App() {
         <Outlet />
       </Suspense>
       {current?.handle?.tabbar &&
-        <TabBar value={currentTab} onChange={change} split={false}>
+        <TabBar value={currentTab} onChange={change} split={false} placeholder>
           {list.map((item, i) => (
             <TabBarItem key={item.value || i} icon={item.icon} value={item.value}>
               {item.label}

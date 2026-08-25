@@ -1,5 +1,4 @@
     .index-page{
-
         .t-navbar__content {
             background-color: var(--td-brand-color);
         }
@@ -34,6 +33,32 @@
         }
         .t-swiper{
             height: 120px !important;
+        }
+        .menu{
+            .menu-item{
+                line-height: 14px;
+                .item-icon{
+                    height: 54px;
+                    width: 54px;
+                }
+                .item-label{
+                    color: var(--td-text-color-placeholder);
+                    font-size: 12px;
+                    line-height: 24px;
+                }
+            }
+        }
+        .goodsList{
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 两列等宽 */
+            gap: 12px; 
+            .cartIconBox{
+                border-radius: 50%;
+                height: 24px;
+                width: 24px;
+                background-color: var(--td-brand-color);
+                color: var(--td-text-color-anti);
+            }
         }
     }
 

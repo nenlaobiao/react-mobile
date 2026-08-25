@@ -36,10 +36,10 @@ export default function GoodsList() {
     };
     const [state, setState] = useState({
         pagination: cloneDeep(pagination),
-        currentSort: '',
+        currentSort: 'total_sales',
         currentOrder: 'desc',
         currentFilter: 0,
-        currentTab: 0,
+        currentTab: 1,
         curFilter: '' as string | number,
         showFilter: false,
         categoryId: 0,
