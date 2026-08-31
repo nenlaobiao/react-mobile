@@ -72,5 +72,8 @@ pnpm preview   # 预览构建产物
 - 保持现有代码风格
 
 样式：
+- 布局类样式优先使用 UnoCSS 原子类（如 flex、grid、padding、margin、gap、rounded、尺寸等布局类），避免额外写自定义 SCSS
+- 文本行数截断可使用 UnoCSS 原子类 `line-clamp-[n]`（如 `line-clamp-2`），无需写自定义 SCSS
+- 项目 html 根字号为 37.5px，UnoCSS 间距/尺寸一律使用 `-[px]` 任意值（如 `px-[10px]`、`gap-[8px]`、`rounded-[6px]`），不要使用 `m-1`/`m-2` 等基于 rem 的 scale 类
 - 主题色变量统一定义在 src/scss/theme.scss
 - 页面样式一律使用 var(--td-*) 变量，保证黑白主题兼容
