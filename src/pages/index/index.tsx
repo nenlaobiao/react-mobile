@@ -10,6 +10,30 @@ import { useEffect ,useState ,useRef} from "react"
 import GoodsCard from "@/components/goods-card"
 import clsx from "clsx"
 import "./index.scss"
+
+interface GoodsTabItem {
+    name: string
+    label: string
+    value: string
+    /** 有 ids 走 goods/ids */
+    ids?: number[]
+    /** 无 ids 时走 goods.list 的排序筛选，如排序 'desc'；缺省不下发 */
+    order?: string
+}
+
+interface PickModule {
+    title: string
+    subtitle: string
+    goods: GoodsItem[]
+}
+
+const TAB_DATA: GoodsTabItem[] = [
+    { name:'全部', label:'猜你喜欢', value:'all', order:'desc' },
+    { name:'时令', label:'当季优选', value:'season', ids:[15,16,17,18,19] },
+    { name:'进口', label:'国际直采', value:'import', ids:[22,24,26,29,30] },
+    { name:'人气', label:'大家在买', value:'hot', ids:[5,6,7,8,9,12,13,14] },
+]
+
 export default function Home() {
     const indexPageRef = useRef<HTMLDivElement>(null)
     const { go } = useRouter()
@@ -20,6 +44,10 @@ export default function Home() {
         loadStatus:'',
     })
     const [saleGoods,setSaleGoods ] = useState<GoodsItem[]>([])
+    const [currentTab, setCurrentTab] = useState<GoodsTabItem>(TAB_DATA[0])
+    const [pickModules, setPickModules] = useState<PickModule[]>([])
+    const PICK_IDS = [30,29,26,24,22,21,19,18,17,16,15,14,13,12,9,8,7,6,5,4]
+    const PICK_TITLES = ['产地量贩', '吃好点']
     const [menu] = useState([
         { id:1, label:'海鲜水产', icon:'/src/assets/images/index/index/海鲜水产.png' },
         { id:2, label:'粮油', icon:'/src/assets/images/index/index/粮油.png' },
@@ -34,31 +62,53 @@ export default function Home() {
         "/storage/decorate/20221115/045e097320773c23321a2d3a33a9da0b.png",
     ];
     useEffect(()=>{
-        getGoodsList()
+        fetchGoodsByTab(TAB_DATA[0])
         getSaleGoods()
+        getPickGoods()
     },[])
     function onStickyScroll(isFixed: boolean) {
         if (stickyIsFixed != isFixed) {
             setStickyIsFixed(isFixed)
         }
     }
-    async function getGoodsList() {
-        let {error,data} = await API.goods.list()
-        if (error == 0) {
-            console.log('getGoodsList',data)
-            setGoods((prev)=>({
-                ...prev,
-                page:data.current_page,
-                list:data.data
-            }))
+    async function fetchGoodsByTab(tab: GoodsTabItem) {
+        // 有 ids -> goods/ids；没有 -> goods.list + order 排序筛选
+        const res = tab.ids?.length
+            ? await API.goods.ids(tab.ids.join(','))
+            : await API.goods.list({ order: tab.order })
+        if (res.error == 0) {
+            const data = Array.isArray(res.data) ? res.data : res.data.data
+            setGoods((prev) => ({ ...prev, list: data }))
         }
-
+    }
+    function onTabChange(tab: GoodsTabItem) {
+        if (tab === currentTab) return
+        setCurrentTab(tab)
+        fetchGoodsByTab(tab)
     }
     async function getSaleGoods() {
         let {error,data} = await API.goods.ids('13,14,15')
         if (error == 0) {
             setSaleGoods(data)
         }
+    }
+    async function getPickGoods() {
+        let { error, data } = await API.goods.ids(PICK_IDS.join(','))
+        if (error != 0) return
+        const pool = [...data]
+        // 洗牌后随机取 4 个，按 2+2 分成两组
+        const picked = pool.sort(() => Math.random() - 0.5).slice(0, 4)
+        const modules = PICK_TITLES.map((title, i) => {
+            const group = picked.slice(i * 2, i * 2 + 2)
+            const first = group[0]
+            const price = Array.isArray(first?.price) ? first.price[0] : first?.price
+            return {
+                title,
+                subtitle: first ? `${first.title}${price || ''}` : '',
+                goods: group,
+            }
+        })
+        setPickModules(modules)
     }
     return (
         <div className="index-page pages-bg-gray">
@@ -101,8 +151,8 @@ export default function Home() {
                 </Swiper>
             </div>
             <div className="menu flex items-center justify-between p-x-[12px] p-t-[10px]">
-                {menu.map((item)=>(
-                    <div className="menu-item flex flex-col items-center" onClick={()=>onTapMsg(item.label)}>
+                {menu.map((item,index)=>(
+                    <div className="menu-item flex flex-col items-center" key={index} onClick={()=>onTapMsg(item.label)}>
                         <img className="item-icon" src={item.icon} alt="" />
                         <span className="item-label">{item.label}</span>
                     </div>
@@ -134,6 +184,36 @@ export default function Home() {
                         </div>
                     ))}
                 </div>
+            </div>
+            <div className="pick-wrap m-x-[12px] p-t-[12px] flex gap-[10px]">
+                {pickModules.map((mod) => (
+                    <div className="pick-module flex-1 rounded-[10px] flex flex-col" key={mod.title}>
+                        <div className="pick-module__head p-x-[12px] p-t-[12px]">
+                            <div className="pick-module__title">{mod.title}</div>
+                            <div className="pick-module__subtitle">{mod.subtitle}</div>
+                        </div>
+                        <div className="pick-module__list flex p-x-[10px] p-b-[10px] m-t-auto">
+                            {mod.goods.map((g) => (
+                                <div className="pick-module__item flex-1 min-w-0" key={g.id} onClick={() => onTapMsg(g.title)}>
+                                    <img className="pick-module__img w-full" src={cdn(g.image)} alt="" loading="lazy" />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+            <div className="goods-tab m-x-[12px] p-t-[10px] flex">
+                {TAB_DATA.map((tab, i) => (
+                    <div
+                        key={tab.value}
+                        className={clsx('goods-tab__item flex-1 flex flex-col items-center', { active: currentTab.value === tab.value })}
+                        onClick={() => onTabChange(tab)}
+                    >
+                        {i > 0 && <div className="goods-tab__divider" />}
+                        <span className="goods-tab__name">{tab.name}</span>
+                        <span className="goods-tab__label">{tab.label}</span>
+                    </div>
+                ))}
             </div>
            <div className="goodsList m-x-[12px] p-t-[10px]">
                 {goods.list.map(goods=>(
